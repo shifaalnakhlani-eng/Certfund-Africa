@@ -14,6 +14,8 @@ This is a collaborative project built with a team.
 
 ![CertFund Africa homepage rendered from its production build](previews/home.png)
 
+![CertFund portal selection rendered from the same build](previews/login.png)
+
 ## Key features
 
 ### For visitors
