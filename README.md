@@ -40,6 +40,8 @@ This is a collaborative project built with a team.
 | Database | PostgreSQL (through Supabase) |
 | Icons and UI | Lucide React, Sonner, Motion |
 
+Portal sign-in uses Supabase Auth. Provision accounts in Supabase and assign the trusted `app_metadata.role` value `admin`, `sponsor` or `applicant`. Backend row-level policies must enforce those roles for database access. Use the public project URL and publishable or anon key in Vite.
+
 ## Getting started
 
 ### Prerequisites
@@ -74,7 +76,7 @@ Set the Supabase URL and anon/publishable key in your local `.env` file. Do not 
 
 ### 4. Set up Supabase
 
-Configure the database tables, storage bucket, and access policies required by the application using the SQL setup files in the repository, if provided. Review the policies before deploying and use least-privilege access.
+The recovered source includes the frontend, public assets, and Supabase client code. The original Supabase migrations and storage policies are required to run the data-backed flows and are missing from the source archive. Use an existing project with that schema or obtain the original migrations before enabling applications, account management, or uploads. Some screens include prototype example content.
 
 ### 5. Run the development server
 
