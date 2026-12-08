@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "test:database": "node supabase/test_policies.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.46.1",
@@ -19,6 +20,7 @@
     "sonner": "^2.0.3"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
     "@types/node": "^22.20.4",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",

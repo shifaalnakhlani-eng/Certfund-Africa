@@ -10,6 +10,10 @@ CertFund Africa is built around a simple idea: make it easier for learners to fi
 
 This is a collaborative project built with a team.
 
+## Website preview
+
+![CertFund Africa homepage rendered from its production build](previews/home.png)
+
 ## Key features
 
 ### For visitors
@@ -76,7 +80,7 @@ Set the Supabase URL and anon/publishable key in your local `.env` file. Do not 
 
 ### 4. Set up Supabase
 
-The recovered source includes the frontend, public assets, and Supabase client code. The original Supabase migrations and storage policies are required to run the data-backed flows and are missing from the source archive. Use an existing project with that schema or obtain the original migrations before enabling applications, account management, or uploads. Some screens include prototype example content.
+Apply the [Supabase migrations](supabase/README.md) to a fresh project to create tables, registration role handling, row-level policies, and storage buckets. The optional seed contains fictional demo content.
 
 ### 5. Run the development server
 
@@ -148,3 +152,12 @@ The repository currently identifies the project as MIT licensed. See the `LICENS
 ---
 
 *Built to help learners access opportunities and move their careers forward.*
+
+## Verification
+
+```sh
+npm run build
+npm run test:database
+```
+
+The database test runs the migrations in embedded PostgreSQL with Supabase-compatible role and JWT fixtures. It checks owner-only access, private storage policies, sponsor assignments, and admin review. A full integration test requires a running Supabase Auth and Storage stack.

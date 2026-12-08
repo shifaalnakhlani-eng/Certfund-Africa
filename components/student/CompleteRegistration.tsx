@@ -133,22 +133,18 @@ export function CompleteRegistration({ darkMode, eligibilityData, onSuccess }: C
 
             if (authError) throw authError;
             if (!authData.user) throw new Error('Failed to create user');
+            if (!authData.session) throw new Error('Confirm your email before uploading identity documents.');
 
             // 2. Upload ID document to storage
             const fileExt = idDocument.name.split('.').pop();
             const fileName = `${authData.user.id}_${Date.now()}.${fileExt}`;
-            const filePath = `id-documents/${fileName}`;
+            const filePath = `${authData.user.id}/${fileName}`;
 
             const { error: uploadError } = await supabase.storage
                 .from('student-documents')
                 .upload(filePath, idDocument);
 
             if (uploadError) throw uploadError;
-
-            // 3. Get public URL for the uploaded document
-            const { data: { publicUrl } } = supabase.storage
-                .from('student-documents')
-                .getPublicUrl(filePath);
 
             // 4. Create student profile
             const { error: profileError } = await supabase
@@ -164,7 +160,7 @@ export function CompleteRegistration({ darkMode, eligibilityData, onSuccess }: C
                     city,
                     address,
                     education_level: educationLevel,
-                    id_document_url: publicUrl,
+                    id_document_url: filePath,
                     eligibility_age: eligibilityData.age,
                     eligibility_country: eligibilityData.country,
                     eligibility_education: eligibilityData.education,

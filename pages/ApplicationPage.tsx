@@ -65,7 +65,9 @@ export default function ApplicationPage() {
         try {
             const fileExt = file.name.split('.').pop();
             const fileName = `${Date.now()}-${Math.random()}.${fileExt}`;
-            const filePath = `applications/${fileName}`;
+            const { data: { user } } = await supabase!.auth.getUser();
+            if (!user) throw new Error('Sign in before uploading documents.');
+            const filePath = `${user.id}/${fileName}`;
 
             const { error: uploadError } = await supabase!.storage
                 .from('application-documents')
@@ -73,11 +75,7 @@ export default function ApplicationPage() {
 
             if (uploadError) throw uploadError;
 
-            const { data: { publicUrl } } = supabase!.storage
-                .from('application-documents')
-                .getPublicUrl(filePath);
-
-            setFormData(prev => ({ ...prev, [fieldName]: publicUrl }));
+            setFormData(prev => ({ ...prev, [fieldName]: filePath }));
             toast.success('File uploaded successfully');
         } catch (error) {
             console.error('Upload error:', error);
@@ -90,12 +88,13 @@ export default function ApplicationPage() {
         setLoading(true);
 
         try {
-            // Get current user (or create guest application)
+            // Applications belong to authenticated applicants.
             const { data: { user } } = await supabase!.auth.getUser();
 
+            if (!user) throw new Error("Sign in to submit an application.");
             const applicationData = {
                 ...formData,
-                applicant_id: user?.id || null,
+                applicant_id: user.id,
                 status: 'pending',
                 current_stage: 1,
                 stage1_status: 'pending',

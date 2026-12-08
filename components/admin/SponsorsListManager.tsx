@@ -413,7 +413,12 @@ export function SponsorsListManager({ darkMode }: SponsorsListManagerProps) {
                                     <div className="space-y-2">
                                         {selectedSponsor.id_document_url && (
                                             <a
-                                                href={selectedSponsor.id_document_url}
+                                                href="#"
+                                                onClick={async event => {
+                                                    event.preventDefault();
+                                                    const result = await supabase?.storage.from('sponsor-documents').createSignedUrl(selectedSponsor.id_document_url, 60);
+                                                    if (result?.data?.signedUrl) window.location.assign(result.data.signedUrl);
+                                                }}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="text-blue-600 hover:text-blue-800 underline block"
@@ -423,7 +428,12 @@ export function SponsorsListManager({ darkMode }: SponsorsListManagerProps) {
                                         )}
                                         {selectedSponsor.proof_of_funds_url && (
                                             <a
-                                                href={selectedSponsor.proof_of_funds_url}
+                                                href="#"
+                                                onClick={async event => {
+                                                    event.preventDefault();
+                                                    const result = await supabase?.storage.from('sponsor-documents').createSignedUrl(selectedSponsor.proof_of_funds_url, 60);
+                                                    if (result?.data?.signedUrl) window.location.assign(result.data.signedUrl);
+                                                }}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="text-blue-600 hover:text-blue-800 underline block"

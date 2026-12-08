@@ -75,3 +75,5 @@ htmlcov/
 # Misc
 secrets.json
 config.yaml
+!supabase/
+!supabase/**/*.sql

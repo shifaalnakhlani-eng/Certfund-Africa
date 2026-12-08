@@ -156,11 +156,12 @@ export function CompleteSponsorRegistration({ darkMode, eligibilityData, onSucce
 
             if (authError) throw authError;
             if (!authData.user) throw new Error('Failed to create user');
+            if (!authData.session) throw new Error('Confirm your email before uploading private documents.');
 
             // 2. Upload ID document
             const fileExt = idDocument.name.split('.').pop();
             const fileName = `${authData.user.id}_id_${Date.now()}.${fileExt}`;
-            const filePath = `sponsor-documents/${fileName}`;
+            const filePath = `${authData.user.id}/${fileName}`;
 
             const { error: uploadError } = await supabase.storage
                 .from('sponsor-documents')
@@ -168,26 +169,16 @@ export function CompleteSponsorRegistration({ darkMode, eligibilityData, onSucce
 
             if (uploadError) throw uploadError;
 
-            // 3. Get public URL for ID
-            const { data: { publicUrl } } = supabase.storage
-                .from('sponsor-documents')
-                .getPublicUrl(filePath);
-
             // 4. Upload Financial Proof document
             const financialExt = financialProof.name.split('.').pop();
             const financialFileName = `${authData.user.id}_financial_${Date.now()}.${financialExt}`;
-            const financialFilePath = `sponsor-documents/${financialFileName}`;
+            const financialFilePath = `${authData.user.id}/${financialFileName}`;
 
             const { error: financialUploadError } = await supabase.storage
                 .from('sponsor-documents')
                 .upload(financialFilePath, financialProof);
 
             if (financialUploadError) throw financialUploadError;
-
-            // 5. Get public URL for Financial Proof
-            const { data: { publicUrl: financialProofUrl } } = supabase.storage
-                .from('sponsor-documents')
-                .getPublicUrl(financialFilePath);
 
             // 6. Create sponsor profile with PENDING status
             const { error: profileError } = await supabase
@@ -204,8 +195,8 @@ export function CompleteSponsorRegistration({ darkMode, eligibilityData, onSucce
                     address,
                     organization: organization || null,
                     sponsor_type: sponsorType,
-                    id_document_url: publicUrl,
-                    proof_of_funds_url: financialProofUrl,
+                    id_document_url: filePath,
+                    proof_of_funds_url: financialFilePath,
                     eligibility_motivation: eligibilityData.motivation,
                     eligibility_financial: eligibilityData.financialCapability,
                     account_status: 'pending',
