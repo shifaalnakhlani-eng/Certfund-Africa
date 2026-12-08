@@ -77,3 +77,5 @@ secrets.json
 config.yaml
 !supabase/
 !supabase/**/*.sql
+!supabase/migrations/
+!supabase/migrations/*.sql
