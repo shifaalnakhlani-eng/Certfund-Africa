@@ -163,3 +163,5 @@ npm run test:database
 ```
 
 The database test runs the migrations in embedded PostgreSQL with Supabase-compatible role and JWT fixtures. It checks owner-only access, private storage policies, sponsor assignments, and admin review. A full integration test requires a running Supabase Auth and Storage stack.
+
+The screenshots are 3200 by 1960 pixel browser captures of the local production bundle. The public homepage and role selector rendered without a connected Supabase project.
